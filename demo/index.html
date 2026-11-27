@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>swagger-ui-login-plugin demo</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui.css">
+    <link rel="stylesheet" href="../swagger-ui-login-plugin.css">
+</head>
+<body>
+<div id="swagger-ui"></div>
+<script src="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+<script src="../swagger-ui-login-plugin.js"></script>
+<script>
+    window.ui = SwaggerUIBundle({
+        url: 'openapi.json',
+        dom_id: '#swagger-ui',
+        persistAuthorization: true,
+        plugins: [SwaggerUiLoginPlugin],
+    });
+</script>
+</body>
+</html>

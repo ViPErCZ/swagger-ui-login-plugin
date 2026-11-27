@@ -1,0 +1,44 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Login plugin demo", "version": "1.0.0"},
+  "servers": [{"url": "/demo"}],
+  "paths": {
+    "/auth": {
+      "post": {
+        "operationId": "login",
+        "summary": "Returns a token (any username, password \"demo\")",
+        "x-login": {"securityScheme": "JWT", "tokenPath": "token"},
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "password"],
+                "properties": {
+                  "username": {"type": "string", "example": "john"},
+                  "password": {"type": "string", "format": "password"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Token", "content": {"application/json": {"schema": {"type": "object", "properties": {"token": {"type": "string"}}}}}},
+          "401": {"description": "Invalid credentials"}
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "me",
+        "summary": "Secured operation",
+        "responses": {"200": {"description": "Current user"}, "401": {"description": "Missing or invalid token"}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"JWT": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}}
+  },
+  "security": [{"JWT": []}]
+}
